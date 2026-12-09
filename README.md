@@ -1,1 +1,14 @@
-# robot-evasor-obstaculos-arduino
+MATERIALES:
+- ServoMotor (MicroServo SG90)
+- Sensor Ultrasonico (HC-SR04)
+- Arduino UNO
+- Modulo L298N (Puente H doble control de motor)
+- 2 Motor reductor de doble eje
+- 2 llantas
+- Llanta Loca
+- Chasis para carro Arduino
+- Cartón
+- Cables Dupont
+- Pila de 9V 650 mAh
+- 2 baterías 18650 3.7V 2200 mAh
+- Portapila
