@@ -8,12 +8,12 @@
 #define MAX_MOTOR_ADJUST_SPEED 120
 #define DISTANCE_TO_CHECK 30
 
-//Right motor
+//Motor derecho
 int enableRightMotor=5;
 int rightMotorPin1=7;
 int rightMotorPin2=8;
 
-//Left motor
+//Motor izquierdo
 int enableLeftMotor=6;
 int leftMotorPin1=9;
 int leftMotorPin2=10;
@@ -22,7 +22,7 @@ NewPing mySensor(ULTRASONIC_SENSOR_TRIG, ULTRASONIC_SENSOR_ECHO, 300);
 Servo myServo;
 void setup()
 {
-  // put your setup code here, to run once:
+  
   pinMode(enableRightMotor,OUTPUT);
   pinMode(rightMotorPin1,OUTPUT);
   pinMode(rightMotorPin2,OUTPUT);
@@ -41,14 +41,14 @@ void loop()
 
   int distance = mySensor.ping_cm();
 
-  //If distance is within 30 cm then adjust motor direction as below
+  //Si la distancia es de 30 cm o menos, ajusta la dirección del motor tal como se indica a continuación.
   if (distance > 0 && distance < DISTANCE_TO_CHECK)
   {
-    //Stop motors
+    //Detener los motores
     rotateMotor(0, 0);
     delay(500);  
        
-    //Reverse motors
+    //Motores de reversa
     rotateMotor(-MAX_MOTOR_ADJUST_SPEED, -MAX_MOTOR_ADJUST_SPEED);        
     delay(200);
     
@@ -56,21 +56,21 @@ void loop()
     rotateMotor(0, 0);
     delay(500);
     
-    //Rotate servo to left    
+    //Girar el servomotor hacia la izquierda 
     myServo.write(180);
     delay(500);
 
-    //Read left side distance using ultrasonic sensor
+    //Leer la distancia del lado izquierdo mediante un sensor ultrasónico
     int distanceLeft = mySensor.ping_cm();    
 
-    //Rotate servo to right
+    //Girar el servomotor hacia la derecha
     myServo.write(0);    
     delay(500);    
 
-    //Read right side distance using ultrasonic sensor   
+    //Leer la distancia del lado derecho mediante un sensor ultrasónico 
     int distanceRight = mySensor.ping_cm();
 
-    //Bring servo to center
+    //Llevar el servomotor al centro
     myServo.write(90); 
     delay(500);        
     
